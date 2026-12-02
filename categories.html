@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore denim, shirts, T-shirts and jackets at AK JEANS COLLECTIONS." />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Categories — AK JEANS COLLECTIONS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><p>Everyday style, made for you <span>✦</span> Find your new favourite fit</p></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="AK Jeans Collections home"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="clothes.html">Clothes</a><a class="nav-link active" aria-current="page" href="categories.html">Categories</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-box" action="clothes.html">
+          <button type="submit" class="search-submit" aria-label="Search clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <input id="product-search" name="q" type="search" placeholder="Search styles" autocomplete="off" />
+        </form>
+        <button class="cart-button" type="button" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-label">Bag</span><span class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">THE AK MEN'S EDIT</p>
+        <h1>Find your <em>fit.</em></h1>
+        <p>Explore men's denim, shirts, tees and jackets.</p>
+      </section>
+      <section class="categories section-wrap category-page">
+        <div class="category-grid">
+          <a class="category-card category-denim" href="clothes.html?category=Jeans">
+            <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=900&q=80" alt="A man wearing casual jeans and a shirt" />
+            <span class="category-overlay"></span><span class="category-copy"><small>THE FOREVER CLASSIC</small><strong>Denim</strong><span>Shop jeans ↗</span></span>
+          </a>
+          <a class="category-card category-shirts" href="clothes.html?category=Shirts">
+            <img src="https://images.unsplash.com/photo-1603252110481-7ba873bf42ab?auto=format&fit=crop&w=900&q=80" alt="A selection of men's shirts on hangers" />
+            <span class="category-overlay"></span><span class="category-copy"><small>EASY DOES IT</small><strong>Shirts</strong><span>Shop shirts ↗</span></span>
+          </a>
+          <a class="category-card category-tees" href="clothes.html?category=T-Shirts">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="A man wearing a simple white T-shirt" />
+            <span class="category-overlay"></span><span class="category-copy"><small>MADE FOR REPEATS</small><strong>T-shirts</strong><span>Shop T-shirts ↗</span></span>
+          </a>
+          <a class="category-card category-jackets" href="clothes.html?category=Jackets">
+            <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=900&q=80" alt="A man wearing a classic denim jacket" />
+            <span class="category-overlay"></span><span class="category-copy"><small>THROW-ON FAVOURITES</small><strong>Jackets</strong><span>Shop jackets ↗</span></span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a><p>Everyday style. All yours.</p>
+      <div class="footer-links"><a href="about.html">Our story</a><a href="clothes.html">Clothes</a><a href="contact.html">Get in touch</a></div>
+      <small>© <span id="year"></span> AK JEANS COLLECTIONS</small>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn about AK JEANS COLLECTIONS and our love for easy everyday style." />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>About — AK JEANS COLLECTIONS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><p>Everyday style, made for you <span>✦</span> Find your new favourite fit</p></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="AK Jeans Collections home"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="clothes.html">Clothes</a><a class="nav-link" href="categories.html">Categories</a><a class="nav-link active" aria-current="page" href="about.html">About</a><a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-box" action="clothes.html">
+          <button type="submit" class="search-submit" aria-label="Search clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <input id="product-search" name="q" type="search" placeholder="Search styles" autocomplete="off" />
+        </form>
+        <button class="cart-button" type="button" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-label">Bag</span><span class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">A GOOD FIT, IN MORE WAYS THAN ONE</p>
+        <h1>Clothes for the <em>real you.</em></h1>
+        <p>Less overthinking. More wearing it your way.</p>
+      </section>
+      <section class="about about-page">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1100&q=85" alt="A man wearing relaxed streetwear" />
+          <span class="image-stamp">AK<br /><small>EST. WITH LOVE</small></span>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">OUR STORY</p>
+          <h2>Made for your <em>everyday.</em></h2>
+          <p>At AK JEANS COLLECTIONS, we believe getting dressed should feel easy. We bring together men's everyday denim, relaxed essentials and feel-good finds you can make your own.</p>
+          <p>We’re here for the jeans you reach for again and again, the shirt that just works, and the confidence that comes from feeling like yourself.</p>
+          <p>Good style isn’t about rules. It’s about finding your fit and making it yours.</p>
+          <a class="text-link" href="clothes.html">Explore the collection <span>↗</span></a>
+        </div>
+      </section>
+      <section class="about-values section-wrap">
+        <div><span>01</span><h2>Easy to wear.</h2><p>Comfortable everyday pieces made to fit into your life.</p></div>
+        <div><span>02</span><h2>Made your way.</h2><p>Versatile styles that leave room for your own personality.</p></div>
+        <div><span>03</span><h2>Picked with care.</h2><p>A thoughtful edit of the pieces you’ll want to wear on repeat.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a><p>Everyday style. All yours.</p>
+      <div class="footer-links"><a href="categories.html">Categories</a><a href="clothes.html">Clothes</a><a href="contact.html">Get in touch</a></div>
+      <small>© <span id="year"></span> AK JEANS COLLECTIONS</small>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

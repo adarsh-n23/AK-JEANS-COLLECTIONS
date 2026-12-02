@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact AK JEANS COLLECTIONS for help with our clothes and collections." />
+    <meta name="theme-color" content="#f7f5f0" />
+    <title>Contact — AK JEANS COLLECTIONS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement"><p>Everyday style, made for you <span>✦</span> Find your new favourite fit</p></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="AK Jeans Collections home"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="clothes.html">Clothes</a><a class="nav-link" href="categories.html">Categories</a><a class="nav-link" href="about.html">About</a><a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-box" action="clothes.html">
+          <button type="submit" class="search-submit" aria-label="Search clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <input id="product-search" name="q" type="search" placeholder="Search styles" autocomplete="off" />
+        </form>
+        <button class="cart-button" type="button" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-label">Bag</span><span class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="page-banner">
+        <p class="eyebrow">WE’RE HERE TO HELP</p>
+        <h1>Let’s have a <em>little chat.</em></h1>
+        <p>Questions about our collection? We’d love to hear from you.</p>
+      </section>
+      <section class="contact section-wrap contact-page">
+        <div class="contact-intro">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h2>How can we<br /><em>help you?</em></h2>
+          <p>Need a hand finding your fit or have a question about our collection? Send us a message and our team will be happy to help.</p>
+          <div class="contact-detail"><span class="detail-icon">✉</span><span><small>YOUR MESSAGE</small><strong>We’ll get back to you soon</strong></span></div>
+          <div class="contact-detail"><span class="detail-icon">⌖</span><span><small>STORE</small><strong>AK JEANS COLLECTIONS</strong></span></div>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" type="text" placeholder="What should we call you?" required />
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" placeholder="you@example.com" required />
+          <label for="contact-message">Your message</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Tell us what’s on your mind..." required></textarea>
+          <button class="button button-dark" type="submit">Send an enquiry <span>↗</span></button>
+          <p class="form-note" aria-live="polite">This form opens your email app to send your enquiry.</p>
+        </form>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">AK</span><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a><p>Everyday style. All yours.</p>
+      <div class="footer-links"><a href="about.html">Our story</a><a href="clothes.html">Clothes</a><a href="categories.html">Categories</a></div>
+      <small>© <span id="year"></span> AK JEANS COLLECTIONS</small>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
