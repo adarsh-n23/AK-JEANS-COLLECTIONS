@@ -74,6 +74,27 @@ const cartCount = document.querySelector(".cart-count");
 const cartButton = document.querySelector(".cart-button");
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
+const floatingContact = document.createElement("nav");
+floatingContact.className = "floating-contact";
+floatingContact.setAttribute("aria-label", "Quick contact");
+floatingContact.innerHTML = `
+  <a class="floating-contact-link floating-call" href="tel:7033492004" aria-label="Call 7033492004" title="Call">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.56 3.58.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.19 2.46.56 3.58.11.34.03.73-.25 1.01l-2.19 2.2Z" /></svg>
+  </a>
+  <a class="floating-contact-link floating-whatsapp" href="https://wa.me/917033492004" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.37 14.96L2.4 22l5.2-1.22A9.93 9.93 0 0 0 12.04 22a10 10 0 0 0 0-20Zm0 18.18a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.08.72.74-3-.2-.31a8.17 8.17 0 1 1 7 3.91Zm4.49-6.12c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.13s-.65.81-.8.98c-.14.16-.29.18-.54.05a6.72 6.72 0 0 1-2.01-1.24 7.5 7.5 0 0 1-1.39-1.73c-.15-.25-.02-.38.11-.5.12-.12.25-.3.38-.44.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.07-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.03 2.6c.12.16 1.77 2.7 4.3 3.8.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.29Z" /></svg>
+  </a>`;
+document.body.append(floatingContact);
+document.addEventListener("click", (event) => {
+  if (event.detail === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const ripple = document.createElement("span");
+  ripple.className = "click-ripple";
+  ripple.style.left = `${event.clientX}px`;
+  ripple.style.top = `${event.clientY}px`;
+  document.body.append(ripple);
+  window.setTimeout(() => ripple.remove(), 600);
+});
 let activeCategory = new URLSearchParams(window.location.search).get("category") || "All";
 let cartItems = Number(localStorage.getItem("ak-jeans-cart")) || 0;
 let toastTimeout;
