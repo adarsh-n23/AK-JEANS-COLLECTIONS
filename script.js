@@ -244,12 +244,16 @@ if (contactForm) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const formData = new FormData(contactForm);
-    const subject = encodeURIComponent(`Enquiry from ${formData.get("name")}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\n\n${formData.get("message")}`,
-    );
-    showToast("Opening your email app to send the enquiry");
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
+    const message = [
+      "AK JEANS COLLECTIONS - Customer Enquiry",
+      `Name: ${formData.get("name")}`,
+      `Email: ${formData.get("email")}`,
+      "",
+      String(formData.get("message")),
+    ].join("\n");
+    const whatsappUrl = `https://wa.me/917033492004?text=${encodeURIComponent(message)}`;
+    showToast("Opening WhatsApp with your enquiry");
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   });
 }
 
