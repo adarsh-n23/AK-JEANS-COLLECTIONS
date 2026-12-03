@@ -328,7 +328,7 @@ bagItems.addEventListener("click", (event) => {
   renderBag();
 });
 
-bagCheckout.addEventListener("click", async () => {
+bagCheckout.addEventListener("click", () => {
   if (!cartItems.length) return;
   const lines = cartItems.map((item) => {
     const product = products.find((entry) => entry.name === item.name);
@@ -355,34 +355,6 @@ bagCheckout.addEventListener("click", async () => {
     "",
     "Please confirm availability and delivery details.",
   ].join("\n");
-
-  if (navigator.share) {
-    try {
-      const uniqueProducts = cartItems
-        .map((item) => products.find((entry) => entry.name === item.name))
-        .filter((product, index, list) => product && list.findIndex((entry) => entry?.name === product.name) === index);
-
-      const imageFiles = [];
-      for (const product of uniqueProducts) {
-        const imageUrl = `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=800&q=80`;
-        const response = await fetch(imageUrl);
-        if (!response.ok) continue;
-        const blob = await response.blob();
-        const fileName = `${product.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase()}.jpg`;
-        imageFiles.push(new File([blob], fileName, { type: blob.type || "image/jpeg" }));
-      }
-
-      if (imageFiles.length) {
-        const shareData = { title: "AK JEANS COLLECTIONS Order", text: message, files: imageFiles };
-        if (navigator.canShare && navigator.canShare(shareData)) {
-          await navigator.share(shareData);
-          return;
-        }
-      }
-    } catch (error) {
-      if (error?.name === "AbortError") return;
-    }
-  }
 
   window.open(`https://wa.me/917033492004?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
