@@ -4,7 +4,8 @@ const products = [
     category: "Jeans",
     price: 1899,
     tag: "BESTSELLER",
-    image: "photo-1516826957135-700dedea698c",
+    image: "Images/Jeans/everyday-straight-jeans.jpg",
+    localImage: true,
     alt: "A man wearing casual straight-leg jeans",
   },
   {
@@ -12,23 +13,17 @@ const products = [
     category: "Shirts",
     price: 1499,
     tag: "JUST IN",
-    image: "photo-1603252110481-7ba873bf42ab",
+    image: "Images/Shirts/soft-cotton-shirt.jpg",
+    localImage: true,
     alt: "Men's shirts in a relaxed fit",
-  },
-  {
-    name: "The Off-Duty Tee",
-    category: "T-Shirts",
-    price: 799,
-    tag: "",
-    image: "photo-1521572163474-6864f9cf17ab",
-    alt: "A man wearing a classic cotton crew-neck T-shirt",
   },
   {
     name: "The Go-Anywhere Jacket",
     category: "Jackets",
     price: 2799,
     tag: "JUST IN",
-    image: "photo-1516257984-b1b4d707412e",
+    image: "Images/Jackets/go-anywhere-jacket.jpg",
+    localImage: true,
     alt: "A man wearing a timeless denim jacket",
   },
   {
@@ -36,7 +31,8 @@ const products = [
     category: "Jeans",
     price: 1999,
     tag: "",
-    image: "photo-1516826957135-700dedea698c",
+    image: "Images/Jeans/everyday-straight-jeans.jpg",
+    localImage: true,
     alt: "Relaxed-fit jeans on a men's outfit",
   },
   {
@@ -44,23 +40,67 @@ const products = [
     category: "Shirts",
     price: 1699,
     tag: "BESTSELLER",
-    image: "photo-1598033129183-c4f50c736f10",
+    image: "Images/Shirts/weekend-overshirt.jpg",
+    localImage: true,
     alt: "A men's shirt styled for a smart everyday look",
   },
   {
-    name: "The Easy Day Tee",
+    name: "CK Essential Sweatshirt - Mint",
     category: "T-Shirts",
-    price: 899,
-    tag: "",
-    image: "photo-1627225924765-552d49cf47ad",
-    alt: "A man wearing a comfortable everyday T-shirt",
+    price: 499,
+    originalPrice: 1299,
+    tag: "62% OFF",
+    image: "Images/T-Shirts/ck-sweatshirt-mint.png",
+    localImage: true,
+    alt: "Mint green CK logo sweatshirt",
+  },
+  {
+    name: "CK Essential Sweatshirt - Cream",
+    category: "T-Shirts",
+    price: 499,
+    originalPrice: 1299,
+    tag: "62% OFF",
+    image: "Images/T-Shirts/ck-sweatshirt-cream.png",
+    localImage: true,
+    alt: "Cream CK logo sweatshirt",
+  },
+  {
+    name: "CK Essential Sweatshirt - Black",
+    category: "T-Shirts",
+    price: 499,
+    originalPrice: 1299,
+    tag: "62% OFF",
+    image: "Images/T-Shirts/ck-sweatshirt-black.png",
+    localImage: true,
+    alt: "Black CK logo sweatshirt",
+  },
+  {
+    name: "CK Essential Sweatshirt - Blue",
+    category: "T-Shirts",
+    price: 499,
+    originalPrice: 1299,
+    tag: "62% OFF",
+    image: "Images/T-Shirts/ck-sweatshirt-blue.png",
+    localImage: true,
+    alt: "Blue CK logo sweatshirt",
+  },
+  {
+    name: "CK Essential Sweatshirt - Grey",
+    category: "T-Shirts",
+    price: 499,
+    originalPrice: 1299,
+    tag: "62% OFF",
+    image: "Images/T-Shirts/ck-sweatshirt-grey.png",
+    localImage: true,
+    alt: "Grey CK logo sweatshirt",
   },
   {
     name: "The Classic Denim Jacket",
     category: "Jackets",
     price: 2499,
     tag: "",
-    image: "photo-1523398002811-999ca8dec234",
+    image: "Images/Jackets/classic-denim-jacket.jpg",
+    localImage: true,
     alt: "A man wearing a casual streetwear jacket",
   },
 ];
@@ -150,6 +190,11 @@ function formatPrice(price) {
   return `₹${price.toLocaleString("en-IN")}`;
 }
 
+function getProductImage(product, width) {
+  if (product.localImage) return new URL(product.image, window.location.href).href;
+  return `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=${width}&q=80`;
+}
+
 function renderBag() {
   const count = getCartCount();
   if (cartCount) cartCount.textContent = String(count);
@@ -168,9 +213,7 @@ function renderBag() {
     bagItems.innerHTML = cartItems.map((item, index) => {
       const product = products.find((entry) => entry.name === item.name);
       const price = product?.price || 0;
-      const image = product
-        ? `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=160&q=75`
-        : "";
+      const image = product ? getProductImage(product, 160) : "";
       return `
         <article class="bag-item">
           ${image ? `<img src="${image}" alt="${item.name}" />` : `<div class="bag-item-placeholder"></div>`}
@@ -233,7 +276,7 @@ function renderProducts() {
           <div class="product-image-wrap">
             <img
               class="product-image"
-              src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=800&q=80"
+              src="${getProductImage(product, 800)}"
               alt="${product.alt}"
               loading="lazy"
             />
@@ -245,7 +288,10 @@ function renderProducts() {
               <p class="product-name">${product.name}</p>
               <p class="product-category">${product.category}</p>
             </div>
-            <p class="product-price">${formatPrice(product.price)}</p>
+            <p class="product-price${product.originalPrice ? " product-price-sale" : ""}">
+              ${product.originalPrice ? `<del>${formatPrice(product.originalPrice)}</del>` : ""}
+              <span>${formatPrice(product.price)}</span>
+            </p>
           </div>
         </article>
       `,
@@ -336,7 +382,7 @@ bagCheckout.addEventListener("click", () => {
       return `• ${item.name} × ${item.quantity}`;
     }
 
-    const imageUrl = `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=800&q=80`;
+    const imageUrl = getProductImage(product, 800);
     return [
       `• ${item.name} × ${item.quantity} — ${formatPrice(product.price * item.quantity)}`,
       `  Product image: ${imageUrl}`,
