@@ -202,6 +202,35 @@ h2 em { color: var(--accent); }
 .footer-credits a:hover { transform: translateY(-2px); background: linear-gradient(145deg, #ffedb4, #e1b84c); box-shadow: 0 4px 0 #765b20; }
 .footer-credits a:focus-visible { outline: 2px solid #fff0bc; outline-offset: 3px; }
 .footer-links a:hover { color: var(--accent); }
+.bag-overlay { position: fixed; inset: 0; z-index: 80; display: flex; justify-content: flex-end; background: rgba(0,0,0,.62); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.bag-overlay.open { opacity: 1; visibility: visible; }
+.bag-drawer { width: min(430px, 92vw); height: 100%; display: flex; flex-direction: column; background: #15130f; color: #fffdf7; box-shadow: -16px 0 40px rgba(0,0,0,.38); transform: translateX(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+.bag-overlay.open .bag-drawer { transform: translateX(0); }
+.bag-header { min-height: 112px; display: flex; align-items: center; justify-content: space-between; padding: 24px 28px 20px; border-bottom: 1px solid #554220; }
+.bag-header .eyebrow { margin: 0 0 6px; }
+.bag-header h2 { margin: 0; color: #fffdf7; font-size: 34px; }
+.bag-close { width: 38px; height: 38px; border: 1px solid #b48a38; border-radius: 50%; background: transparent; color: #f2d276; font-size: 28px; line-height: 1; cursor: pointer; }
+.bag-items { flex: 1; overflow-y: auto; padding: 8px 28px; }
+.bag-item { position: relative; display: grid; grid-template-columns: 82px 1fr; gap: 14px; padding: 18px 32px 18px 0; border-bottom: 1px solid #43361d; }
+.bag-item img, .bag-item-placeholder { width: 82px; height: 104px; border: 1px solid #57431f; background: #262116; object-fit: cover; }
+.bag-item-copy { min-width: 0; }
+.bag-item-name { margin: 5px 0 4px; color: #fffdf7; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.bag-item-category { margin: 0; color: #bfb4a0; font-size: 12px; }
+.bag-item-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.bag-item-actions strong { color: #efc85d; font-size: 13px; }
+.bag-quantity { height: 32px; display: flex; align-items: center; border: 1px solid #604c24; }
+.bag-quantity button { width: 32px; height: 30px; border: 0; background: transparent; color: #fff4cf; cursor: pointer; }
+.bag-quantity span { min-width: 28px; text-align: center; font-size: 12px; }
+.bag-remove { position: absolute; top: 16px; right: 0; width: 26px; height: 26px; border: 0; background: transparent; color: #c4baa7; font-size: 19px; cursor: pointer; }
+.bag-empty { min-height: 240px; display: grid; place-content: center; text-align: center; }
+.bag-empty p { margin: 0 0 18px; color: #d8d0bf; }
+.bag-shop-link { color: #efc85d; font-size: 13px; }
+.bag-footer { padding: 18px 28px 24px; border-top: 1px solid #554220; background: #101010; }
+.bag-total { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.bag-total strong { color: #efc85d; font-size: 18px; }
+.bag-checkout { width: 100%; min-height: 48px; border: 1px solid #dcb650; background: linear-gradient(145deg,#f2d57c,#c89a36); color: #17130b; font-weight: 700; cursor: pointer; }
+.bag-checkout:disabled { opacity: .45; cursor: not-allowed; }
+.bag-open { overflow: hidden; }
 .toast { position: fixed; right: 92px; bottom: 24px; z-index: 40; max-width: calc(100vw - 112px); padding: 14px 19px; background: #29312d; color: white; font-size: 11px; box-shadow: 0 8px 30px #0002; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s, transform .2s; }
 .toast.visible { opacity: 1; transform: translateY(0); }
 
@@ -219,6 +248,13 @@ h2 em { color: var(--accent); }
 }
 
 @media (max-width: 720px) {
+  .quick-add { opacity: 1; transform: none; }
+  .bag-header { min-height: 92px; padding: 18px 18px 16px; }
+  .bag-header h2 { font-size: 27px; }
+  .bag-items { padding: 8px 18px; }
+  .bag-footer { padding: 16px 18px 20px; }
+  .bag-item { grid-template-columns: 72px 1fr; }
+  .bag-item img, .bag-item-placeholder { width: 72px; height: 92px; }
   html { scroll-padding-top: 72px; }
   .announcement { min-height: 31px; }
   .announcement p { font-size: 8px; }

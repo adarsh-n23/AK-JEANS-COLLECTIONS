@@ -85,6 +85,33 @@ floatingContact.innerHTML = `
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.37 14.96L2.4 22l5.2-1.22A9.93 9.93 0 0 0 12.04 22a10 10 0 0 0 0-20Zm0 18.18a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.08.72.74-3-.2-.31a8.17 8.17 0 1 1 7 3.91Zm4.49-6.12c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.13s-.65.81-.8.98c-.14.16-.29.18-.54.05a6.72 6.72 0 0 1-2.01-1.24 7.5 7.5 0 0 1-1.39-1.73c-.15-.25-.02-.38.11-.5.12-.12.25-.3.38-.44.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.07-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.43 1.03 2.6c.12.16 1.77 2.7 4.3 3.8.6.26 1.07.42 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.29Z" /></svg>
   </a>`;
 document.body.append(floatingContact);
+
+const bagOverlay = document.createElement("div");
+bagOverlay.className = "bag-overlay";
+bagOverlay.setAttribute("aria-hidden", "true");
+bagOverlay.innerHTML = `
+  <aside class="bag-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag">
+    <div class="bag-header">
+      <div>
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h2>Shopping bag</h2>
+      </div>
+      <button class="bag-close" type="button" aria-label="Close shopping bag">×</button>
+    </div>
+    <div class="bag-items"></div>
+    <div class="bag-footer">
+      <div class="bag-total"><span>Subtotal</span><strong>₹0</strong></div>
+      <button class="bag-checkout" type="button">Order on WhatsApp <span>↗</span></button>
+    </div>
+  </aside>
+`;
+document.body.append(bagOverlay);
+
+const bagDrawer = bagOverlay.querySelector(".bag-drawer");
+const bagItems = bagOverlay.querySelector(".bag-items");
+const bagClose = bagOverlay.querySelector(".bag-close");
+const bagCheckout = bagOverlay.querySelector(".bag-checkout");
+
 document.addEventListener("click", (event) => {
   if (event.detail === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -96,11 +123,97 @@ document.addEventListener("click", (event) => {
   window.setTimeout(() => ripple.remove(), 600);
 });
 let activeCategory = new URLSearchParams(window.location.search).get("category") || "All";
-let cartItems = Number(localStorage.getItem("ak-jeans-cart")) || 0;
+let cartItems = [];
+try {
+  const savedCart = JSON.parse(localStorage.getItem("ak-jeans-bag") || "[]");
+  cartItems = Array.isArray(savedCart) ? savedCart : [];
+} catch {
+  cartItems = [];
+}
+
+const legacyCartCount = Number(localStorage.getItem("ak-jeans-cart")) || 0;
+if (!cartItems.length && legacyCartCount > 0) {
+  cartItems = Array.from({ length: legacyCartCount }, () => ({ name: "Your selected style", quantity: 1 }));
+}
 let toastTimeout;
+
+function getCartCount() {
+  return cartItems.reduce((total, item) => total + (Number(item.quantity) || 0), 0);
+}
+
+function saveCart() {
+  localStorage.setItem("ak-jeans-bag", JSON.stringify(cartItems));
+  localStorage.setItem("ak-jeans-cart", String(getCartCount()));
+}
 
 function formatPrice(price) {
   return `₹${price.toLocaleString("en-IN")}`;
+}
+
+function renderBag() {
+  const count = getCartCount();
+  if (cartCount) cartCount.textContent = String(count);
+  if (cartButton) {
+    cartButton.setAttribute("aria-label", `Shopping bag, ${count} ${count === 1 ? "item" : "items"}`);
+  }
+
+  if (!cartItems.length) {
+    bagItems.innerHTML = `
+      <div class="bag-empty">
+        <p>Your bag is ready for something good.</p>
+        <a class="bag-shop-link" href="clothes.html">Explore clothes <span>↗</span></a>
+      </div>
+    `;
+  } else {
+    bagItems.innerHTML = cartItems.map((item, index) => {
+      const product = products.find((entry) => entry.name === item.name);
+      const price = product?.price || 0;
+      const image = product
+        ? `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=160&q=75`
+        : "";
+      return `
+        <article class="bag-item">
+          ${image ? `<img src="${image}" alt="${item.name}" />` : `<div class="bag-item-placeholder"></div>`}
+          <div class="bag-item-copy">
+            <p class="bag-item-name">${item.name}</p>
+            ${product ? `<p class="bag-item-category">${product.category}</p>` : ""}
+            <div class="bag-item-actions">
+              <div class="bag-quantity" aria-label="Quantity">
+                <button type="button" data-bag-action="decrease" data-bag-index="${index}" aria-label="Decrease quantity">−</button>
+                <span>${item.quantity}</span>
+                <button type="button" data-bag-action="increase" data-bag-index="${index}" aria-label="Increase quantity">+</button>
+              </div>
+              ${price ? `<strong>${formatPrice(price * item.quantity)}</strong>` : ""}
+            </div>
+          </div>
+          <button class="bag-remove" type="button" data-bag-action="remove" data-bag-index="${index}" aria-label="Remove ${item.name}">×</button>
+        </article>
+      `;
+    }).join("");
+  }
+
+  const subtotal = cartItems.reduce((total, item) => {
+    const product = products.find((entry) => entry.name === item.name);
+    return total + (product ? product.price * item.quantity : 0);
+  }, 0);
+  bagOverlay.querySelector(".bag-total strong").textContent = formatPrice(subtotal);
+  bagCheckout.disabled = cartItems.length === 0;
+  saveCart();
+}
+
+function openBag() {
+  renderBag();
+  bagOverlay.classList.add("open");
+  bagOverlay.setAttribute("aria-hidden", "false");
+  document.body.classList.add("bag-open");
+  bagClose.focus();
+}
+
+function closeBag() {
+  bagOverlay.classList.remove("open");
+  bagOverlay.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("bag-open");
+  cartButton?.focus();
 }
 
 function renderProducts() {
@@ -175,23 +288,63 @@ if (productGrid) {
     const addButton = event.target.closest(".quick-add");
     if (!addButton) return;
 
-    cartItems += 1;
-    localStorage.setItem("ak-jeans-cart", String(cartItems));
-    if (cartCount) cartCount.textContent = String(cartItems);
-    if (cartButton) {
-      cartButton.setAttribute("aria-label", `Shopping bag, ${cartItems} ${cartItems === 1 ? "item" : "items"}`);
+    const existingItem = cartItems.find((item) => item.name === addButton.dataset.product);
+    if (existingItem) {
+      existingItem.quantity = (Number(existingItem.quantity) || 0) + 1;
+    } else {
+      cartItems.push({ name: addButton.dataset.product, quantity: 1 });
     }
+    renderBag();
     showToast(`${addButton.dataset.product} added to your bag`);
   });
 }
 
-if (cartCount) cartCount.textContent = String(cartItems);
+renderBag();
 if (cartButton) {
-  cartButton.setAttribute("aria-label", `Shopping bag, ${cartItems} ${cartItems === 1 ? "item" : "items"}`);
-  cartButton.addEventListener("click", () => {
-    showToast(cartItems ? `Your bag has ${cartItems} ${cartItems === 1 ? "item" : "items"}` : "Your bag is ready for something good");
-  });
+  cartButton.addEventListener("click", openBag);
 }
+
+bagClose.addEventListener("click", closeBag);
+bagOverlay.addEventListener("click", (event) => {
+  if (event.target === bagOverlay) closeBag();
+});
+
+bagItems.addEventListener("click", (event) => {
+  const actionButton = event.target.closest("[data-bag-action]");
+  if (!actionButton) return;
+
+  const index = Number(actionButton.dataset.bagIndex);
+  const item = cartItems[index];
+  if (!item) return;
+
+  if (actionButton.dataset.bagAction === "increase") {
+    item.quantity += 1;
+  } else if (actionButton.dataset.bagAction === "decrease") {
+    item.quantity -= 1;
+    if (item.quantity < 1) cartItems.splice(index, 1);
+  } else if (actionButton.dataset.bagAction === "remove") {
+    cartItems.splice(index, 1);
+  }
+  renderBag();
+});
+
+bagCheckout.addEventListener("click", () => {
+  if (!cartItems.length) return;
+  const lines = cartItems.map((item) => {
+    const product = products.find((entry) => entry.name === item.name);
+    return `• ${item.name} × ${item.quantity}${product ? ` — ${formatPrice(product.price * item.quantity)}` : ""}`;
+  });
+  const subtotal = cartItems.reduce((total, item) => {
+    const product = products.find((entry) => entry.name === item.name);
+    return total + (product ? product.price * item.quantity : 0);
+  }, 0);
+  const message = ["AK JEANS COLLECTIONS - New Bag Order", "", ...lines, "", `Subtotal: ${formatPrice(subtotal)}`].join("\n");
+  window.open(`https://wa.me/917033492004?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && bagOverlay.classList.contains("open")) closeBag();
+});
 
 document.querySelectorAll(".search-box").forEach((searchForm) => {
   searchForm.addEventListener("submit", (event) => {
