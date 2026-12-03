@@ -363,6 +363,34 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && bagOverlay.classList.contains("open")) closeBag();
 });
 
+const enterpriseForm = document.querySelector("#enterprise-form");
+if (enterpriseForm) {
+  enterpriseForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(enterpriseForm);
+    const name = String(formData.get("name")).trim();
+    const mobile = String(formData.get("mobile")).trim();
+    const service = String(formData.get("service")).trim();
+    const details = String(formData.get("details")).trim();
+    const utr = String(document.querySelector("#enterprise-utr")?.value || "").trim();
+
+    if (!name || !mobile || !service) return;
+
+    const message = [
+      "नया AK Enterprises Service Booking",
+      "",
+      `नाम: ${name}`,
+      `मोबाइल: ${mobile}`,
+      `Service: ${service}`,
+      `Details: ${details || "-"}`,
+      `UTR / Transaction ID: ${utr || "-"}`,
+    ].join("\n");
+
+    showToast("Booking WhatsApp par open ho rahi hai");
+    window.open(`https://wa.me/917033492004?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  });
+}
+
 document.querySelectorAll(".search-box").forEach((searchForm) => {
   searchForm.addEventListener("submit", (event) => {
     if (window.matchMedia("(max-width: 720px)").matches && !searchForm.classList.contains("search-open")) {

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AK Enterprises Digital Seva Kendra - PAN Card, passport, online forms, tickets, certificates and printing." />
+    <meta name="theme-color" content="#101010" />
+    <title>AK Enterprises — Digital Seva Kendra</title>
+    <link rel="icon" type="image/png" href="Images/ak-logo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="enterprise-page">
+    <div class="announcement"><p>Everyday style, made for you <span>✦</span> Find your new favourite fit</p></div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="AK Jeans Collections home"><img class="brand-symbol" src="Images/ak-logo-mark.png" alt="" /><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="about.html">About</a><a class="nav-link" href="clothes.html">Clothes</a><a class="nav-link" href="categories.html">Categories</a><a class="nav-link active" aria-current="page" href="ak-enterprises.html">AK Enterprises</a><a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <form class="search-box" action="clothes.html">
+          <button type="submit" class="search-submit" aria-label="Search clothes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
+          <input id="product-search" name="q" type="search" placeholder="Search styles" autocomplete="off" />
+        </form>
+        <button class="cart-button" type="button" aria-label="Shopping bag, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg><span class="cart-label">Bag</span><span class="cart-count" aria-live="polite">0</span></button>
+      </div>
+    </header>
+    <main>
+      <section class="enterprises-hero">
+        <p class="eyebrow">DIGITAL SEVA KENDRA &amp; ONLINE CYBER</p>
+        <div class="enterprises-mark"><img src="Images/ak-logo-mark.png" alt="AK Enterprises" /></div>
+        <h1>AK <em>Enterprises</em></h1>
+        <p>Your service, our responsibility.</p>
+        <p class="enterprises-tags">PAN Card · Passport · Online Forms · Train &amp; Flight Tickets · Certificates · Printing</p>
+        <div class="enterprises-actions"><a class="button button-light" href="#enterprise-services">View services <span>↗</span></a><a class="button button-dark" href="#enterprise-booking">Book service <span>↗</span></a></div>
+      </section>
+
+      <section class="enterprise-services section-wrap" id="enterprise-services">
+        <div class="section-heading"><div><p class="eyebrow">FAST, SIMPLE &amp; RELIABLE</p><h2>Our <em>services.</em></h2></div></div>
+        <div class="enterprise-grid">
+          <article class="enterprise-card"><span class="enterprise-icon">🪪</span><h3>PAN Card</h3><p>New PAN Card and related application assistance.</p><strong>₹199</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">🛂</span><h3>Passport</h3><p>Passport form filling and application support.</p><strong>₹2,699</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">💻</span><h3>Online Form</h3><p>Government and private online form submission.</p><strong>Form Amount + ₹99</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">🚆</span><h3>Train Ticket</h3><p>Train reservation support for your route.</p><strong>As per route</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">✈</span><h3>Flight Ticket</h3><p>Flight booking support for your destination.</p><strong>As per route</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">📄</span><h3>Caste Certificate</h3><p>Online caste certificate application assistance.</p><strong>₹50</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">📄</span><h3>Income Certificate</h3><p>Online income certificate application assistance.</p><strong>₹50</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">📄</span><h3>Residence Certificate</h3><p>Online residence certificate application assistance.</p><strong>₹50</strong></article>
+          <article class="enterprise-card"><span class="enterprise-icon">🖨</span><h3>Printing</h3><p>Document and photo printing services.</p><strong>₹5 / Page</strong></article>
+        </div>
+      </section>
+
+      <section class="enterprise-booking section-wrap" id="enterprise-booking">
+        <div class="enterprise-booking-copy">
+          <p class="eyebrow">ONLINE SERVICE BOOKING</p>
+          <h2>Tell us what you <em>need.</em></h2>
+          <p>Select a service and send your booking details directly to our WhatsApp.</p>
+          <a class="enterprise-call" href="tel:7033492004">Call 7033492004 <span>↗</span></a>
+        </div>
+        <form class="enterprise-form" id="enterprise-form">
+          <div class="enterprise-form-grid">
+            <label>Full name<input name="name" type="text" placeholder="Enter your name" required /></label>
+            <label>Mobile number<input name="mobile" type="tel" inputmode="tel" placeholder="Enter mobile number" required /></label>
+          </div>
+          <label>Select service
+            <select name="service" required>
+              <option value="">Choose a service</option>
+              <option>PAN Card — ₹199</option>
+              <option>Passport — ₹2,699</option>
+              <option>Online Form — Form Amount + ₹99</option>
+              <option>Train Ticket — As per route</option>
+              <option>Flight Ticket — As per route</option>
+              <option>Caste Certificate — ₹50</option>
+              <option>Income Certificate — ₹50</option>
+              <option>Residence Certificate — ₹50</option>
+              <option>Printing — ₹5 per page</option>
+            </select>
+          </label>
+          <label>Additional details<textarea name="details" rows="4" placeholder="Documents, route, quantity or other details"></textarea></label>
+          <div class="enterprise-payment">
+            <h2>Payment करें</h2>
+            <p>AK ENTERPRISES — Google Pay / UPI</p>
+            <img src="Images/ak-enterprises-qr.png" alt="AK Enterprises Google Pay UPI QR code" />
+            <label class="enterprise-utr">Payment UTR / Transaction ID
+              <input id="enterprise-utr" type="text" placeholder="Payment UTR / Transaction ID" />
+            </label>
+            <button class="enterprise-submit" type="submit">💬 WhatsApp पर Booking भेजें</button>
+            <span class="enterprise-payment-note">Payment के बाद Transaction ID / UTR भरें।</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="enterprise-contact">
+        <p class="eyebrow">CONTACT US</p>
+        <h2>Visit <em>AK Enterprises.</em></h2>
+        <p>Munna Market, Bhopatpur, Binod More Bazar,<br />Near State Bank of India (Barharia), Siwan - 841413</p>
+        <div class="enterprise-contact-links"><a href="tel:7033492004">7033492004</a><a href="tel:7762838823">7762838823</a></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="index.html"><img class="brand-symbol" src="Images/ak-logo-mark.png" alt="" /><span class="brand-name">AK JEANS <span>COLLECTIONS</span></span></a><p>Everyday style. All yours.</p>
+      <div class="footer-links"><a href="about.html">Our story</a><a href="clothes.html">Clothes</a><a href="ak-enterprises.html">AK Enterprises</a><a href="contact.html">Get in touch</a></div>
+      <div class="footer-credits"><span>© 2026 AK JEANS COLLECTIONS</span><span>Designed by <a href="https://www.instagram.com/jsr.adarsh" target="_blank" rel="noopener noreferrer">ADARSH</a></span></div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
